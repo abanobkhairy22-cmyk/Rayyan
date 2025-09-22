@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طباعة الكشوفات - مكتب الريان الهندسي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            text-align: right;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .header h1 {
+            color: #333d47;
+            font-size: 2rem;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow-x: auto; /* Adds horizontal scroll on smaller screens */
+        }
+        .filters {
+            display: flex;
+            justify-content: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filters label {
+            font-weight: bold;
+            color: #555;
+        }
+        .filters input[type="date"] {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .filter-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .filter-btn:hover {
+            background-color: #0056b3;
+        }
+        .data-grid {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .data-grid th, .data-grid td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: right;
+            white-space: nowrap; /* Prevents text from wrapping */
+        }
+        .data-grid th {
+            background-color: #eef2f6;
+            color: #333d47;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .data-grid tr:hover {
+            background-color: #f9f9f9;
+        }
+        .edit-btn, .action-btn {
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-right: 5px;
+        }
+        .edit-btn {
+            background-color: #007bff;
+        }
+        .edit-btn:hover {
+            background-color: #0056b3;
+        }
+        .action-btn {
+            background-color: #28a745; /* New color for print */
+        }
+        .action-btn:hover {
+            background-color: #218838;
+        }
+        .edit-btn i, .action-btn i {
+            margin-left: 5px;
+        }
+
+        /* Modal styling for the edit form */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 700px;
+        }
+        .close-btn {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .form-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .save-btn, .cancel-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .save-btn {
+            background-color: #28a745;
+            color: white;
+            margin-right: 10px;
+        }
+        .save-btn:hover {
+            background-color: #218838;
+        }
+        .cancel-btn {
+            background-color: #f44336;
+            color: white;
+        }
+        .cancel-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>طباعة الكشوفات المالية</h1>
+    </div>
+
+    <div class="container">
+        <div class="filters">
+            <label for="startDate">التاريخ من:</label>
+            <input type="date" id="startDate" name="startDate">
+            <label for="endDate">التاريخ إلى:</label>
+            <input type="date" id="endDate" name="endDate">
+            <button class="filter-btn"><i class="fas fa-filter"></i> تصفية</button>
+        </div>
+
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th>رقم المعاملة</th>
+                    <th>بالميرا</th>
+                    <th>الخدمة</th>
+                    <th>نوع المعاملة</th>
+                    <th>المبلغ</th>
+                    <th>التاريخ</th>
+                    <th>المهندس المسلم</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="data-table-body">
+                <tr data-record-id="1">
+                    <td>#F001</td>
+                    <td>مشروع رقم 1</td>
+                    <td>معماري</td>
+                    <td>ترخيص جديد</td>
+                    <td>1500 د.ك</td>
+                    <td>2025-09-15</td>
+                    <td>يوسف احمد</td>
+                    <td>
+                        <button class="edit-btn"><i class="fas fa-edit"></i> تعديل</button>
+                        <button class="action-btn"><i class="fas fa-print"></i> طباعة</button>
+                    </td>
+                </tr>
+                <tr data-record-id="2">
+                    <td>#F002</td>
+                    <td>مشروع رقم 2</td>
+                    <td>إنشائي</td>
+                    <td>إضافة طابق</td>
+                    <td>850 د.ك</td>
+                    <td>2025-09-18</td>
+                    <td>فاطمة علي</td>
+                    <td>
+                        <button class="edit-btn"><i class="fas fa-edit"></i> تعديل</button>
+                        <button class="action-btn"><i class="fas fa-print"></i> طباعة</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>تعديل بيانات السجل</h2>
+            <form id="editForm">
+                <input type="hidden" id="recordId">
+                <div class="form-group">
+                    <label for="palmyra">بالميرا:</label>
+                    <input type="text" id="palmyra" name="palmyra">
+                </div>
+                <div class="form-group">
+                    <label for="transactionNumber">رقم المعاملة:</label>
+                    <input type="text" id="transactionNumber" name="transactionNumber" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">الخدمة:</label>
+                    <input type="text" id="serviceType" name="serviceType">
+                </div>
+                <div class="form-group">
+                    <label for="transactionType">نوع المعاملة:</label>
+                    <input type="text" id="transactionType" name="transactionType">
+                </div>
+                <div class="form-group">
+                    <label for="amount">المبلغ:</label>
+                    <input type="text" id="amount" name="amount">
+                </div>
+                <div class="form-group">
+                    <label for="date">التاريخ:</label>
+                    <input type="date" id="date" name="date">
+                </div>
+                <div class="form-group">
+                    <label for="deliveryEngineer">المهندس المسلم:</label>
+                    <input type="text" id="deliveryEngineer" name="deliveryEngineer">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="save-btn">حفظ التغييرات</button>
+                    <button type="button" class="cancel-btn">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById("editModal");
+            const closeBtn = document.querySelector(".close-btn");
+            const cancelBtn = document.querySelector(".cancel-btn");
+            const dataTableBody = document.getElementById("data-table-body");
+            const editForm = document.getElementById("editForm");
+            const filterBtn = document.querySelector(".filter-btn");
+
+            // Event listener for filter button
+            filterBtn.addEventListener('click', () => {
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                alert(`تصفية البيانات من ${startDate} إلى ${endDate}. (هذه وظيفة وهمية)`);
+            });
+
+            // Event listener for all buttons in the table body
+            dataTableBody.addEventListener('click', (e) => {
+                const targetBtn = e.target.closest('button');
+                if (!targetBtn) return;
+
+                const row = targetBtn.closest('tr');
+                const cells = row.children;
+                const recordId = row.getAttribute('data-record-id');
+
+                if (targetBtn.classList.contains('edit-btn')) {
+                    // Populate the modal form with data from the row
+                    document.getElementById('recordId').value = recordId;
+                    document.getElementById('palmyra').value = cells[1].textContent.trim();
+                    document.getElementById('transactionNumber').value = cells[0].textContent.trim();
+                    document.getElementById('serviceType').value = cells[2].textContent.trim();
+                    document.getElementById('transactionType').value = cells[3].textContent.trim();
+                    document.getElementById('amount').value = cells[4].textContent.trim();
+                    document.getElementById('date').value = cells[5].textContent.trim();
+                    document.getElementById('deliveryEngineer').value = cells[6].textContent.trim();
+                    
+                    modal.style.display = "block";
+                } else if (targetBtn.classList.contains('action-btn')) {
+                    const transactionNumber = cells[0].textContent.trim();
+                    alert(`تم إعداد الكشف للمعاملة رقم ${transactionNumber} للطباعة.`);
+                    // You can add the actual print logic here
+                    window.print();
+                }
+            });
+
+            // Close the modal
+            closeBtn.onclick = function() {
+                modal.style.display = "none";
+            }
+            cancelBtn.onclick = function() {
+                modal.style.display = "none";
+            }
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+
+            // Handle form submission (for demonstration)
+            editForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('تم حفظ التغييرات بنجاح!');
+                modal.style.display = "none";
+            });
+        });
+    </script>
+</body>
+</html>

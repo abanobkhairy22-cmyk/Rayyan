@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القسم الإداري - لوحة التحكم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #eef2f6; /* Lighter background */
+            margin: 0;
+            padding: 30px;
+            direction: rtl;
+            text-align: right;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        .header h1 {
+            color: #333d47;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #7f8c9b;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        .sections-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 0;
+        }
+        .section-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            text-align: right;
+            width: 300px; /* New fixed width */
+            height: 180px; /* New fixed height */
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: #333d47;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+        .section-card .icon {
+            font-size: 3.5rem;
+            color: #00a8ff;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        .section-card:hover .icon {
+            transform: scale(1.1);
+        }
+        .section-card h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .section-card p {
+            color: #8c95a0;
+            font-size: 0.95rem;
+            margin-top: 5px;
+            margin-bottom: 0;
+            font-weight: 300;
+        }
+        .count-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #3a4750;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            min-width: 25px;
+            text-align: center;
+            line-height: 1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            z-index: 1;
+        }
+        
+        .section-card[href="architectural_add.html"]::before { background-color: #4a90e2; }
+        .section-card[href="facade_add.html"]::before { background-color: #f7b731; }
+        .section-card[href="structural_add.html"]::before { background-color: #c0392b; }
+        .section-card[href="architectural_contact.html"]::before { background-color: #7f8c8d; }
+        .section-card[href="facade_contact.html"]::before { background-color: #f7b731; }
+        .section-card[href="municipality_ready.html"]::before { background-color: #4a5568; }
+        .section-card[href="electricity_ready.html"]::before { background-color: #ffc107; }
+        .section-card[href="supervision_end.html"]::before { background-color: #6c757d; }
+        .section-card[href="statements_print.html"]::before { background-color: #28a745; }
+        .section-card[href="structural_end.html"]::before { background-color: #ff5722; }
+        .section-card[href="global_search.html"]::before { background-color: #4a5568; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>لوحة تحكم القسم الإداري</h1>
+        <p>الرجاء اختيار المهمة المطلوبة.</p>
+    </div>
+
+    <div class="sections-container">
+        <a href="architectural_add.html" class="section-card">
+            <span class="count-label" id="architectural-add-count">0</span>
+            <i class="fas fa-hammer icon"></i>
+            <div class="card-content">
+                <h3>إضافة معاملة معماري</h3>
+                <p>إنشاء معاملة جديدة للقسم المعماري.</p>
+            </div>
+        </a>
+
+        <a href="facade_add.html" class="section-card">
+            <span class="count-label" id="facade-add-count">0</span>
+            <i class="fas fa-cube icon"></i>
+            <div class="card-content">
+                <h3>إضافة معاملة واجهات</h3>
+                <p>إنشاء معاملة جديدة لقسم الواجهات.</p>
+            </div>
+        </a>
+
+        <a href="structural_add.html" class="section-card">
+            <span class="count-label" id="structural-add-count">0</span>
+            <i class="fas fa-hard-hat icon"></i>
+            <div class="card-content">
+                <h3>إضافة معاملة إنشائي</h3>
+                <p>إنشاء معاملة جديدة للقسم الإنشائي.</p>
+            </div>
+        </a>
+
+        <a href="architectural_contact.html" class="section-card">
+            <span class="count-label" id="architectural-contact-count">0</span>
+            <i class="fas fa-user-tie icon"></i>
+            <div class="card-content">
+                <h3>اتصال معماري</h3>
+                <p>تواصل مع القسم المعماري.</p>
+            </div>
+        </a>
+        
+        <a href="facade_contact.html" class="section-card">
+            <span class="count-label" id="facade-contact-count">0</span>
+            <i class="fas fa-building icon"></i>
+            <div class="card-content">
+                <h3>اتصال واجهات</h3>
+                <p>تواصل مع قسم الواجهات.</p>
+            </div>
+        </a>
+
+        <a href="municipality_ready.html" class="section-card">
+            <span class="count-label" id="municipality-ready-count">0</span>
+            <i class="fas fa-city icon"></i>
+            <div class="card-content">
+                <h3>جاهزة للارسال للبلدية</h3>
+                <p>المعاملات التي تحتاج إلى إرسال.</p>
+            </div>
+        </a>
+
+        <a href="electricity_ready.html" class="section-card">
+            <span class="count-label" id="electricity-ready-count">0</span>
+            <i class="fas fa-bolt icon"></i>
+            <div class="card-content">
+                <h3>جاهزة إيصال تيار</h3>
+                <p>المعاملات الجاهزة للكهرباء.</p>
+            </div>
+        </a>
+        
+        <a href="supervision_end.html" class="section-card">
+            <span class="count-label" id="supervision-end-count">0</span>
+            <i class="fas fa-clipboard-check icon"></i>
+            <div class="card-content">
+                <h3>جاهزة إنهاء إشراف</h3>
+                <p>المعاملات التي تحتاج لإنهاء الإشراف.</p>
+            </div>
+        </a>
+        
+        <a href="statements_print.html" class="section-card">
+            <span class="count-label" id="statements-print-count">0</span>
+            <i class="fas fa-print icon"></i>
+            <div class="card-content">
+                <h3>طباعة الكشوفات</h3>
+                <p>طباعة الكشوفات المالية.</p>
+            </div>
+        </a>
+
+        <a href="structural_end.html" class="section-card">
+            <span class="count-label" id="structural-end-count">0</span>
+            <i class="fas fa-cogs icon"></i>
+            <div class="card-content">
+                <h3>انتهاء إنشائي</h3>
+                <p>المعاملات التي انتهت من القسم الإنشائي.</p>
+            </div>
+        </a>
+
+        <a href="global_search.html" class="section-card" id="search-card">
+            <span class="count-label" id="global-search-count">0</span>
+            <i class="fas fa-magnifying-glass icon"></i>
+            <div class="card-content">
+                <h3>بحث شامل</h3>
+                <p>البحث في جميع المعاملات.</p>
+            </div>
+        </a>
+        
+    </div>
+
+    <script>
+        const counts = {
+            'architectural-add-count': 5,
+            'facade-add-count': 3,
+            'structural-add-count': 2,
+            'architectural-contact-count': 1,
+            'facade-contact-count': 0,
+            'municipality-ready-count': 4,
+            'electricity-ready-count': 0,
+            'supervision-end-count': 1,
+            'statements-print-count': 6,
+            'structural-end-count': 0,
+            'global-search-count': 0
+        };
+        for (const id in counts) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.textContent = counts[id];
+            }
+        }
+    </script>
+</body>
+</html>

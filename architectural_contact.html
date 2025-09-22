@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصال معماري - مكتب الريان الهندسي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            text-align: right;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .header h1 {
+            color: #333d47;
+            font-size: 2rem;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow-x: auto; /* Adds horizontal scroll on smaller screens */
+        }
+        .data-grid {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .data-grid th, .data-grid td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: right;
+            white-space: nowrap; /* Prevents text from wrapping */
+        }
+        .data-grid th {
+            background-color: #eef2f6;
+            color: #333d47;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .data-grid tr:hover {
+            background-color: #f9f9f9;
+        }
+        .edit-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .edit-btn:hover {
+            background-color: #0056b3;
+        }
+        .edit-btn i {
+            margin-left: 5px;
+        }
+
+        /* Modal styling for the edit form */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 700px;
+        }
+        .close-btn {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .form-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .save-btn, .cancel-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .save-btn {
+            background-color: #28a745;
+            color: white;
+            margin-right: 10px;
+        }
+        .save-btn:hover {
+            background-color: #218838;
+        }
+        .cancel-btn {
+            background-color: #f44336;
+            color: white;
+        }
+        .cancel-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>سجلات المعاملات المعمارية</h1>
+    </div>
+
+    <div class="container">
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th>رقم السجل</th>
+                    <th>بالميرا</th>
+                    <th>المهندس المصمم</th>
+                    <th>التاريخ</th>
+                    <th>حالة المعاملة</th>
+                    <th>أخرى</th>
+                    <th>ملاحظات</th>
+                    <th>المستخدم</th>
+                    <th>آخر تحديث</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="data-table-body">
+                <tr data-record-id="1">
+                    <td>#001</td>
+                    <td>معاملة تصميم</td>
+                    <td>أحمد السعدي</td>
+                    <td>2025-09-22</td>
+                    <td>قيد المراجعة</td>
+                    <td>---</td>
+                    <td>ملاحظات مبدئية...</td>
+                    <td>م. محمد</td>
+                    <td>2025-09-22 10:00</td>
+                    <td>
+                        <button class="edit-btn"><i class="fas fa-edit"></i> تعديل</button>
+                    </td>
+                </tr>
+                <tr data-record-id="2">
+                    <td>#002</td>
+                    <td>معاملة ترميم</td>
+                    <td>فاطمة الزهراء</td>
+                    <td>2025-09-21</td>
+                    <td>بانتظار الموافقات</td>
+                    <td>---</td>
+                    <td>يجب متابعة البلدية.</td>
+                    <td>م. سارة</td>
+                    <td>2025-09-22 09:30</td>
+                    <td>
+                        <button class="edit-btn"><i class="fas fa-edit"></i> تعديل</button>
+                    </td>
+                </tr>
+                <tr data-record-id="3">
+                    <td>#003</td>
+                    <td>معاملة رخصة</td>
+                    <td>محمد علي</td>
+                    <td>2025-09-20</td>
+                    <td>تم الانتهاء</td>
+                    <td>---</td>
+                    <td>تم تسليم المعاملة.</td>
+                    <td>أ. خالد</td>
+                    <td>2025-09-21 14:00</td>
+                    <td>
+                        <button class="edit-btn"><i class="fas fa-edit"></i> تعديل</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>تعديل بيانات السجل</h2>
+            <form id="editForm">
+                <input type="hidden" id="recordId">
+                <div class="form-group">
+                    <label for="palmyra">بالميرا:</label>
+                    <input type="text" id="palmyra" name="palmyra">
+                </div>
+                <div class="form-group">
+                    <label for="designerEngineer">المهندس المصمم:</label>
+                    <input type="text" id="designerEngineer" name="designerEngineer">
+                </div>
+                <div class="form-group">
+                    <label for="date">التاريخ:</label>
+                    <input type="date" id="date" name="date">
+                </div>
+                <div class="form-group">
+                    <label for="status">حالة المعاملة:</label>
+                    <input type="text" id="status" name="status">
+                </div>
+                <div class="form-group">
+                    <label for="other">أخرى:</label>
+                    <input type="text" id="other" name="other">
+                </div>
+                <div class="form-group">
+                    <label for="notes">ملاحظات:</label>
+                    <textarea id="notes" name="notes"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="user">المستخدم:</label>
+                    <input type="text" id="user" name="user" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="lastUpdate">آخر تحديث:</label>
+                    <input type="text" id="lastUpdate" name="lastUpdate" readonly>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="save-btn">حفظ التغييرات</button>
+                    <button type="button" class="cancel-btn">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById("editModal");
+            const closeBtn = document.querySelector(".close-btn");
+            const cancelBtn = document.querySelector(".cancel-btn");
+            const dataTableBody = document.getElementById("data-table-body");
+            const editForm = document.getElementById("editForm");
+
+            // Event listener for all "Edit" buttons
+            dataTableBody.addEventListener('click', (e) => {
+                if (e.target.closest('.edit-btn')) {
+                    const row = e.target.closest('tr');
+                    const cells = row.children;
+                    const recordId = row.getAttribute('data-record-id');
+                    
+                    // Populate the modal form with data from the row
+                    document.getElementById('recordId').value = recordId;
+                    document.getElementById('palmyra').value = cells[1].textContent.trim();
+                    document.getElementById('designerEngineer').value = cells[2].textContent.trim();
+                    document.getElementById('date').value = cells[3].textContent.trim();
+                    document.getElementById('status').value = cells[4].textContent.trim();
+                    document.getElementById('other').value = cells[5].textContent.trim();
+                    document.getElementById('notes').value = cells[6].textContent.trim();
+                    document.getElementById('user').value = cells[7].textContent.trim();
+                    document.getElementById('lastUpdate').value = cells[8].textContent.trim();
+
+                    modal.style.display = "block";
+                }
+            });
+
+            // Close the modal
+            closeBtn.onclick = function() {
+                modal.style.display = "none";
+            }
+            cancelBtn.onclick = function() {
+                modal.style.display = "none";
+            }
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+
+            // Handle form submission (for demonstration)
+            editForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('تم حفظ التغييرات بنجاح!');
+                modal.style.display = "none";
+            });
+        });
+    </script>
+</body>
+</html>

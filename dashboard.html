@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - مكتب الريان الهندسي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            text-align: right;
+            position: relative;
+            min-height: 100vh;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        .header .logo {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 150px;
+            border-radius: 10px;
+        }
+        .header h1 {
+            color: #333d47;
+            font-size: 2.8rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #7f8c9b;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        .sections-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 0;
+        }
+        .section-card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            width: 280px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: #333d47;
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid;
+            z-index: 1;
+        }
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+        .section-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #007bff;
+            transition: color 0.3s ease;
+        }
+        .section-card:hover .icon {
+            color: #0056b3;
+        }
+        .section-card h3 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #333d47;
+        }
+        .section-card p {
+            color: #8c95a0;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        
+        /* Define colors for each card's border */
+        .section-card[href="admin_dashboard.html"] { border-color: #2c3e50; }
+        .section-card[href="#"] { border-color: #007bff; }
+        .section-card[href="structural"] { border-color: #c0392b; }
+        .section-card[href="facade"] { border-color: #f39c12; }
+        .section-card[href="electrical"] { border-color: #27ae60; }
+        
+        /* Wave effect at the bottom of the page */
+        .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: -1;
+        }
+        .wave-container svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 100px;
+        }
+        .wave-container .shape-fill {
+            fill: #E57373; /* Light red color for the wave */
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="https://via.placeholder.com/150x150.png?text=Al+Rayyan+Logo" alt="شعار مكتب الريان" class="logo">
+        <h1>مرحباً بك في لوحة تحكم مكتب الريان الهندسي</h1>
+        <p>الرجاء اختيار القسم الذي ترغب في العمل عليه.</p>
+    </div>
+
+    <div class="sections-container">
+        <a href="admin_dashboard.html" class="section-card">
+            <i class="fas fa-user-shield icon"></i>
+            <h3>القسم الإداري</h3>
+            <p>لإدارة المعاملات والمستخدمين.</p>
+        </a>
+        <a href="#" class="section-card">
+            <i class="fas fa-hammer icon"></i>
+            <h3>القسم المعماري</h3>
+            <p>لإدارة المعاملات والمشاريع المعمارية.</p>
+        </a>
+        <a href="#" class="section-card">
+            <i class="fas fa-hard-hat icon"></i>
+            <h3>القسم الإنشائي</h3>
+            <p>لإدارة الأعمال الهندسية الإنشائية.</p>
+        </a>
+        <a href="#" class="section-card">
+            <i class="fas fa-building icon"></i>
+            <h3>قسم الواجهات</h3>
+            <p>لإدارة تصميم الواجهات الخارجية.</p>
+        </a>
+        <a href="#" class="section-card">
+            <i class="fas fa-bolt icon"></i>
+            <h3>القسم الكهربائي</h3>
+            <p>لإدارة المشاريع والرسومات الكهربائية.</p>
+        </a>
+    </div>
+
+    <div class="wave-container">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.3,57.74,11.52,142.3,18.78,217.92,26.58,119.5,13.67,240.23,28.25,324.93,28.25C1185.83,69.54,1250,59.34,1250,59.34V0H0V59.34C0,59.34,185.8,70.18,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+    </div>
+</body>
+</html>
